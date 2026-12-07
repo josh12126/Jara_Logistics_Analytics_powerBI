@@ -1,9 +1,6 @@
 
 
 /* =============================================================
-
-   PROJECT: JARA LOGISTICS CAPSTONE PROJECT
-
    PROJECT TITLE: PARTNER FLEET COST RECONCILIATION
 
    PHASE: RAW DATA PROFILING
