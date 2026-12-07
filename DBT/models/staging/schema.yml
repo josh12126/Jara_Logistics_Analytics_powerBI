@@ -1,0 +1,256 @@
+
+# =========================================================
+# PROJECT: JARA LOGISTICS CAPSTONE
+# FILE: schema.yml
+# PURPOSE: IMPLEMENT GENERIC DATA QUALITY TESTS
+#
+# These tests validate the quality and integrity
+# of the cleaned staging models.
+# =========================================================
+
+version: 2
+
+models:
+
+  # =======================================================
+  # SECTION 01: CUSTOMER DATA QUALITY TESTS
+  # =======================================================
+
+  - name: stg_customers
+
+    description: >
+      Cleaned and standardized customer master data.
+
+    columns:
+
+      - name: customer_id
+
+        description: Unique identifier for each customer.
+
+        data_tests:
+
+          # Ensure customer IDs are not duplicated.
+          - unique
+
+          # Ensure every customer has an identifier.
+          - not_null
+
+      - name: full_name
+
+        description: Customer full name.
+
+        data_tests:
+
+          # Ensure customer names are available.
+          - not_null
+
+      - name: signup_date
+
+        description: Date the customer registered.
+
+        data_tests:
+
+          # Ensure customer signup dates are available.
+          - not_null
+
+
+  # =======================================================
+  # SECTION 02: RIDER DATA QUALITY TESTS
+  # =======================================================
+
+  - name: stg_riders
+
+    description: >
+      Cleaned rider master data and fleet information.
+
+    columns:
+
+      - name: rider_id
+
+        description: Unique identifier for each rider.
+
+        data_tests:
+
+          # Prevent duplicate rider identifiers.
+          - unique
+
+          # Ensure every rider has an identifier.
+          - not_null
+
+      - name: rider_name
+
+        data_tests:
+
+          # Ensure rider names are available.
+          - not_null
+
+      - name: fleet
+
+        description: Registered rider fleet classification.
+
+        data_tests:
+
+          # Every rider must belong to a fleet.
+          - not_null
+
+          # Only own and partner fleets are permitted.
+          - accepted_values:
+              arguments:
+                values: ['own', 'partner']
+
+      - name: vehicle_type
+
+        data_tests:
+
+          # Validate permitted vehicle classifications.
+          - accepted_values:
+              arguments:
+                values: ['bike', 'van', 'tricycle']
+
+
+  # =======================================================
+  # SECTION 03: DELIVERY DATA QUALITY TESTS
+  # =======================================================
+
+  - name: stg_deliveries
+
+    description: >
+      Cleaned delivery transactions containing
+      corrected distances and data quality flags.
+
+    columns:
+
+      - name: delivery_id
+
+        description: Unique identifier for each delivery.
+
+        data_tests:
+
+          # Confirm duplicate records were removed.
+          - unique
+
+          # Every delivery must have an identifier.
+          - not_null
+
+      - name: customer_id
+
+        data_tests:
+
+          # Missing customer IDs are known raw defects.
+          # Retain the records and generate a warning.
+
+          - not_null:
+              config:
+                severity: warn
+
+          # Validate that non-null customer IDs
+          # exist in the customer staging model.
+
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: rider_id
+
+        data_tests:
+
+          # Every delivery must reference a rider ID.
+          - not_null
+
+          # Identify riders missing from the master data.
+          # Known orphaned riders generate warnings.
+
+          - relationships:
+              arguments:
+                to: ref('stg_riders')
+                field: rider_id
+              config:
+                severity: warn
+
+      - name: status
+
+        data_tests:
+
+          # Delivery status must not be missing.
+          - not_null
+
+          # Confirm status standardization was successful.
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'failed', 'cancelled']
+
+      - name: fleet
+
+        data_tests:
+
+          - not_null
+
+          # Validate delivery fleet classifications.
+          - accepted_values:
+              arguments:
+                values: ['own', 'partner']
+
+      - name: distance_km
+
+        description: Corrected delivery distance.
+
+        data_tests:
+
+          # Distance is mandatory for payment calculations.
+          - not_null
+
+      - name: delivery_fee
+
+        data_tests:
+
+          # Ensure delivery fees are available.
+          - not_null
+
+      - name: created_at
+
+        data_tests:
+
+          # Every delivery must have a timestamp.
+          - not_null
+
+  # =====================================================
+  # SUPPORT TICKET DATA QUALITY TESTS
+  # =====================================================
+
+  - name: stg_support_weekly
+
+    description: Standardized weekly support ticket data.
+
+    columns:
+
+      - name: week_start
+
+        description: Monday of each reporting week.
+
+        data_tests:
+          - not_null
+
+      - name: category
+
+        description: Customer complaint category.
+
+        data_tests:
+          - not_null
+
+          - accepted_values:
+              arguments:
+                values:
+                  - late_delivery
+                  - delivery_failed
+                  - damaged_item
+                  - refund_request
+                  - rider_conduct
+                  - wrong_address
+
+      - name: ticket_count
+
+        description: Number of tickets per week and category.
+
+        data_tests:
+          - not_null

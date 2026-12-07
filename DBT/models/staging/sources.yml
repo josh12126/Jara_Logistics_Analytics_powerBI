@@ -1,0 +1,95 @@
+
+# =========================================================
+# PROJECT: JARA LOGISTICS CAPSTONE
+# FILE: sources.yml
+# LAYER: RAW DATA SOURCES
+#
+# PURPOSE:
+# Register the existing Snowflake raw tables in dbt.
+#
+# BUSINESS IMPORTANCE:
+# Establish a single source of truth for delivery,
+# customer and rider data before transformation.
+# =========================================================
+
+version: 2
+
+sources:
+
+  # Define the logical source name used throughout dbt.
+
+  - name: jara_raw
+
+    # Specify the Snowflake database containing raw data.
+
+    database: JARA_LOGISTICS
+
+    # Specify the schema containing the source tables.
+
+    schema: RAW
+
+    description: >
+      Raw operational data for Jara Logistics,
+      used for partner fleet cost reconciliation
+      and delivery performance analysis.
+
+    tables:
+
+      # =================================================
+      # SOURCE 01: CUSTOMERS
+      # =================================================
+
+      - name: customers
+
+        identifier: CUSTOMERS_T
+
+        description: >
+          Raw customer master data containing customer
+          IDs, full names, cities, customer tiers
+          and signup dates.
+
+      # =================================================
+      # SOURCE 02: RIDERS
+      # =================================================
+
+      - name: riders
+
+        identifier: RIDERS
+
+        description: >
+          Raw rider master data containing rider IDs,
+          rider names, vehicle types, fleet classifications
+          and base cities.
+
+          Jara operates with 20 own-fleet riders
+          and 14 partner-fleet riders.
+
+      # =================================================
+      # SOURCE 03: DELIVERIES
+      # =================================================
+
+      - name: deliveries
+
+        identifier: DELIVERIES_Q4
+
+        description: >
+          Raw delivery transactions for the fourth quarter
+          of 2025, containing delivery IDs, customer IDs,
+          rider IDs, distances, delivery fees, statuses,
+          fleet classifications and timestamps.
+
+          This table contains known data quality defects
+          identified during raw data profiling.
+
+          Partner fleet payments are calculated at
+          NGN 220 per kilometre delivered.
+      #====================================================
+      # SOURCE 04: Weekly support ticket aggregation from MongoDB.
+      #====================================================
+      - name: support_weekly
+
+        identifier: SUPPORT_WEEKLY
+
+        description: >
+          Support ticket counts aggregated by reporting
+          week and complaint category in MongoDB.

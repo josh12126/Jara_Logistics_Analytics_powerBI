@@ -1,0 +1,111 @@
+
+# =========================================================
+# PROJECT: JARA LOGISTICS CAPSTONE
+# FILE: MARTS SCHEMA CONFIGURATION
+#
+# PURPOSE:
+# Document and validate the financial data mart.
+# =========================================================
+
+version: 2
+
+models:
+
+  - name: mart_partner_cost
+
+    description: >
+      Monthly partner fleet payment obligations
+      calculated using cleaned delivery records
+      and the contractual rate of NGN 220 per kilometre.
+
+    columns:
+
+      - name: delivery_month
+
+        description: Monthly financial reporting period.
+
+        data_tests:
+
+          # Ensure one record per reporting month.
+          - unique
+
+          # Ensure the reporting month is available.
+          - not_null
+
+      - name: total_deliveries
+
+        description: Number of payment-eligible deliveries.
+
+        data_tests:
+          - not_null
+
+      - name: total_distance_km
+
+        description: Total corrected payable distance.
+
+        data_tests:
+          - not_null
+
+      - name: total_partner_cost_ngn
+
+        description: Total monthly partner fleet payment.
+
+        data_tests:
+          - not_null
+
+      - name: payment_pending_verification_ngn
+
+        description: Payment associated with rider exceptions.
+
+        data_tests:
+          - not_null
+
+      - name: verified_partner_cost_ngn
+
+        description: >
+          Payment amount excluding known rider
+          and fleet classification exceptions.
+
+        data_tests:
+          - not_null
+
+
+  # =====================================================
+  # WEEKLY OPERATIONAL MART DATA QUALITY TESTS
+  # =====================================================
+
+  - name: mart_weekly_operations
+
+    description: >
+      Weekly delivery performance integrated with
+      customer support ticket metrics from MongoDB.
+
+    columns:
+
+      - name: week_start
+
+        description: Unique weekly reporting period.
+
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_deliveries
+
+        data_tests:
+          - not_null
+
+      - name: total_support_tickets
+
+        data_tests:
+          - not_null
+
+      - name: partner_deliveries
+
+        data_tests:
+          - not_null
+
+      - name: own_deliveries
+
+        data_tests:
+          - not_null
