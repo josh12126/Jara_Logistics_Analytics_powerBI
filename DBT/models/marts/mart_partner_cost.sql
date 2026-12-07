@@ -2,7 +2,7 @@
 {{ config(materialized='table') }}
 
 /* ========================================================
-   PROJECT: JARA LOGISTICS CAPSTONE
+   PROJECT: JARA LOGISTICS
    MODEL: MART_PARTNER_COST
    LAYER: FINANCIAL MART
 
