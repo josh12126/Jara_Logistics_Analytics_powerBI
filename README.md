@@ -1,8 +1,8 @@
 # Jara Logistics Analytics
-End-to-end cloud data engineering and business intelligence capstone | Q4 2025
+End-to-end cloud data engineering and business intelligence | Q4 2025
 
 ## Business problem
-I developed this project as part of the 10Alytics mid-semester analytics engineering capstone. In this case, Jara Logistics had 34 riders (20 internal and 14 partner), five Nigerian cities, and 14 partner riders unpaid for 11 weeks. A threatened withdrawal puts roughly 40% of capacity at risk.
+In this case, Jara Logistics had 34 riders (20 internal and 14 partner), five Nigerian cities, and 14 partner riders unpaid for 11 weeks. A threatened withdrawal puts roughly 40% of capacity at risk.
 My objective was to investigate the sharp increase in partner fleet costs and customer complaints, reconcile delivery costs and provide management with reliable operational reporting.
 
 The business problems I set out to address were:
@@ -64,5 +64,37 @@ November verified amount is approximately NGN 700,106; NGN 2,068 remains pending
 ## Reproduction
 Load authorized source datasets into Snowflake, configure a least-privilege dbt role and target schema, review source mappings, then run `dbt build` and `dbt docs generate`. Configure Power BI to use the resulting marts and refresh. The SQL portfolio copy uses DBT_ANALYTICS as a placeholder target schema. Run individual sections after reviewing prerequisites; it is not a one-click deployment script.
 
-## Limitations
-I developed this solution as a capstone rather than a production deployment. My reported figures come from the completed dashboard and SQL reconciliation. I have not claimed an actual payment, realized savings or a production rollout. I will keep credentials, personal information and unapproved business data out of the public repository.
+
+## Future Enhancements
+To further improve the solution, I plan to:
+- Automate data ingestion and dbt pipeline execution.
+- Implement CI/CD workflows using GitHub Actions.
+- Introduce automated data quality alerts.
+- Configure scheduled Power BI report refreshes.
+- Enhance delivery performance monitoring.
+- Implement incremental data processing to support scalability.
+
+
+## Power BI Dashboards
+
+### Executive Overview
+![Executive Overview](Screenshots/02_Executive_Overview.PNG)
+
+### Delivery Operations
+![Delivery Operations](Screenshots/03_Delivery_Operations.PNG)
+
+### Customer Support Analytics
+![Customer Support Analytics](Screenshots/04_Customer_Support_Analytics.PNG)
+
+### Partner Cost Analytics
+![Partner Cost Analytics](Screenshots/05_Partner_Cost_Analytics.PNG)
+
+## Power BI Data Model
+![Data Model](Screenshots/01_Data_Model.PNG)
+
+## dbt Data Lineage
+![Data Lineage](Screenshots/08_DBT_Data_Lineage.PNG)
+
+## dbt Data Quality Testing
+![Successful Build](Screenshots/07_Successful_Build.PNG)
+
