@@ -2,7 +2,7 @@
 {{ config(materialized='view') }}
 
 /* =====================================================
-   PROJECT: JARA LOGISTICS CAPSTONE
+   PROJECT: JARA LOGISTICS
    MODEL: STG_SUPPORT_WEEKLY
    LAYER: STAGING
 
